@@ -1,0 +1,1826 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Techeyes Lab | Excelência Óptica com Tecnologia de Precisão</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* ==================== VARIÁVEIS E RESET ==================== */
+        :root {
+            /* Paleta Premium - Inspirada em laboratórios de precisão */
+            --primary-900: #0C1B33;
+            --primary-800: #1A2F5A;
+            --primary-700: #284381;
+            --primary-600: #3657A8;
+            --primary-500: #446BCF;
+            --primary-400: #5C83DC;
+            --primary-300: #8CA6E9;
+            --primary-200: #B3C5F2;
+            --primary-100: #DAE3FA;
+            
+            /* Cores de Acento - Dourado Tecnológico */
+            --accent-600: #FFB347;
+            --accent-500: #FFC266;
+            --accent-400: #FFD185;
+            --accent-300: #FFE0A4;
+            
+            /* Cores Neutras - Profissionalismo */
+            --neutral-900: #0F172A;
+            --neutral-800: #1E293B;
+            --neutral-700: #334155;
+            --neutral-600: #475569;
+            --neutral-500: #64748B;
+            --neutral-400: #94A3B8;
+            --neutral-300: #CBD5E1;
+            --neutral-200: #E2E8F0;
+            --neutral-100: #F1F5F9;
+            --white: #FFFFFF;
+            
+            /* Gradientes Sofisticados */
+            --gradient-primary: linear-gradient(135deg, var(--primary-800) 0%, var(--primary-600) 50%, var(--primary-400) 100%);
+            --gradient-accent: linear-gradient(135deg, var(--accent-600) 0%, var(--accent-400) 100%);
+            --gradient-dark: linear-gradient(135deg, var(--neutral-900) 0%, var(--primary-900) 100%);
+            --gradient-glass: linear-gradient(135deg, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0.05) 100%);
+            
+            /* Efeitos Visuais */
+            --shadow-sm: 0 2px 8px rgba(12, 27, 51, 0.08);
+            --shadow-md: 0 4px 24px rgba(12, 27, 51, 0.12);
+            --shadow-lg: 0 12px 48px rgba(12, 27, 51, 0.18);
+            --shadow-xl: 0 24px 80px rgba(12, 27, 51, 0.24);
+            --shadow-accent: 0 8px 32px rgba(255, 179, 71, 0.25);
+            --shadow-glow: 0 0 40px rgba(68, 107, 207, 0.15);
+            
+            /* Bordas */
+            --radius-sm: 6px;
+            --radius-md: 12px;
+            --radius-lg: 20px;
+            --radius-xl: 32px;
+            --radius-full: 9999px;
+            
+            /* Transições Premium */
+            --transition-fast: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+            --transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            --transition-slow: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 80px;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            line-height: 1.7;
+            color: var(--neutral-800);
+            background-color: var(--white);
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 40px;
+        }
+
+        /* ==================== ANIMAÇÕES PERSONALIZADAS ==================== */
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            33% { transform: translateY(-20px) rotate(3deg); }
+            66% { transform: translateY(10px) rotate(-3deg); }
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.8; transform: scale(1.05); }
+        }
+
+        @keyframes slideUp {
+            from { 
+                opacity: 0; 
+                transform: translateY(60px); 
+            }
+            to { 
+                opacity: 1; 
+                transform: translateY(0); 
+            }
+        }
+
+        @keyframes slideInLeft {
+            from { 
+                opacity: 0; 
+                transform: translateX(-60px); 
+            }
+            to { 
+                opacity: 1; 
+                transform: translateX(0); 
+            }
+        }
+
+        @keyframes slideInRight {
+            from { 
+                opacity: 0; 
+                transform: translateX(60px); 
+            }
+            to { 
+                opacity: 1; 
+                transform: translateX(0); 
+            }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes gradientShift {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        @keyframes shine {
+            0% { background-position: -100% 0; }
+            100% { background-position: 200% 0; }
+        }
+
+        /* ==================== TIPOGRAFIA PREMIUM ==================== */
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 600;
+            line-height: 1.2;
+            color: var(--neutral-900);
+        }
+
+        h1 {
+            font-size: 4rem;
+            letter-spacing: -0.03em;
+            line-height: 1.1;
+        }
+
+        h2 {
+            font-size: 3rem;
+            letter-spacing: -0.02em;
+        }
+
+        h3 {
+            font-size: 2rem;
+        }
+
+        p {
+            font-size: 1.125rem;
+            color: var(--neutral-700);
+        }
+
+        .lead {
+            font-size: 1.375rem;
+            color: var(--neutral-600);
+            line-height: 1.6;
+        }
+
+        .text-gradient {
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* ==================== BOTÕES PREMIUM ==================== */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            padding: 20px 40px;
+            border-radius: var(--radius-md);
+            font-weight: 600;
+            font-size: 1.125rem;
+            text-decoration: none;
+            transition: var(--transition);
+            border: none;
+            cursor: pointer;
+            font-family: 'Inter', sans-serif;
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: inherit;
+            z-index: -1;
+            transition: var(--transition);
+        }
+
+        .btn:hover::before {
+            transform: scale(1.05);
+        }
+
+        .btn-primary {
+            background: var(--gradient-primary);
+            color: var(--white);
+            box-shadow: var(--shadow-md);
+            animation: pulse 3s infinite;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-lg), var(--shadow-glow);
+            animation: none;
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--primary-700);
+            border: 2px solid var(--primary-300);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--primary-500);
+            background: var(--primary-100);
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .btn-whatsapp {
+            background: #25D366;
+            color: var(--white);
+            box-shadow: 0 8px 32px rgba(37, 211, 102, 0.3);
+        }
+
+        .btn-whatsapp:hover {
+            background: #128C7E;
+            transform: translateY(-3px);
+            box-shadow: 0 12px 40px rgba(37, 211, 102, 0.4);
+        }
+
+        /* ==================== HEADER PREMIUM ==================== */
+        header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            padding: 24px 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: var(--shadow-sm);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+            animation: slideDown 0.6s ease-out;
+        }
+
+        @keyframes slideDown {
+            from { transform: translateY(-100%); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .logo:hover {
+            transform: translateY(-2px);
+        }
+
+        .logo-icon {
+            width: 56px;
+            height: 56px;
+            background: var(--gradient-primary);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-size: 1.75rem;
+            box-shadow: var(--shadow-md);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .logo-icon::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(
+                to right,
+                transparent,
+                rgba(255, 255, 255, 0.3),
+                transparent
+            );
+            transform: rotate(30deg);
+            animation: shine 3s infinite;
+        }
+
+        .logo-text {
+            display: flex;
+            flex-direction: column;
+            line-height: 1.2;
+        }
+
+        .logo-main {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.875rem;
+            font-weight: 700;
+            color: var(--primary-900);
+        }
+
+        .logo-sub {
+            font-size: 0.875rem;
+            color: var(--neutral-600);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            font-weight: 500;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 48px;
+        }
+
+        .nav-links a {
+            color: var(--neutral-700);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 1.125rem;
+            position: relative;
+            padding: 8px 0;
+            transition: var(--transition);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 3px;
+            background: var(--gradient-accent);
+            border-radius: var(--radius-full);
+            transition: width 0.4s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-600);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            width: 56px;
+            height: 56px;
+            background: var(--gradient-primary);
+            border: none;
+            border-radius: var(--radius-md);
+            color: var(--white);
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: var(--transition);
+            align-items: center;
+            justify-content: center;
+        }
+
+        .mobile-menu-btn:hover {
+            transform: rotate(90deg);
+            box-shadow: var(--shadow-md);
+        }
+
+        /* ==================== HERO SECTION PREMIUM ==================== */
+        .hero {
+            padding: 220px 0 160px;
+            background: var(--gradient-dark);
+            color: var(--white);
+            position: relative;
+            overflow: hidden;
+            margin-top: 80px;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 20% 30%, rgba(255, 179, 71, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 80% 70%, rgba(68, 107, 207, 0.15) 0%, transparent 50%),
+                url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" preserveAspectRatio="none" opacity="0.03"><path d="M0,0 L100,100 L100,0 Z" fill="white"/></svg>');
+            animation: gradientShift 15s ease infinite;
+        }
+
+        .hero-content {
+            max-width: 900px;
+            margin: 0 auto;
+            text-align: center;
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            color: var(--white);
+            padding: 16px 32px;
+            border-radius: var(--radius-full);
+            font-weight: 600;
+            margin-bottom: 48px;
+            animation: slideUp 0.8s ease-out 0.2s both;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            font-size: 1.125rem;
+        }
+
+        .hero h1 {
+            font-size: 4.5rem;
+            margin-bottom: 32px;
+            animation: slideUp 0.8s ease-out;
+            background: linear-gradient(135deg, #FFFFFF 0%, var(--accent-400) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-subtitle {
+            font-size: 1.5rem;
+            max-width: 700px;
+            margin: 0 auto 64px;
+            color: rgba(255, 255, 255, 0.9);
+            animation: slideUp 0.8s ease-out 0.4s both;
+            font-weight: 300;
+            line-height: 1.6;
+        }
+
+        .hero-cta {
+            display: flex;
+            justify-content: center;
+            gap: 24px;
+            flex-wrap: wrap;
+            animation: slideUp 0.8s ease-out 0.6s both;
+        }
+
+        .floating-elements {
+            position: absolute;
+            font-size: 5rem;
+            color: rgba(255, 255, 255, 0.08);
+            animation: float 8s infinite ease-in-out;
+            z-index: 1;
+        }
+
+        .floating-elements i {
+            filter: drop-shadow(0 8px 24px rgba(0, 0, 0, 0.2));
+        }
+
+        .element-1 {
+            top: 20%;
+            left: 10%;
+            animation-delay: 0s;
+        }
+
+        .element-2 {
+            top: 60%;
+            right: 12%;
+            animation-delay: 2s;
+        }
+
+        .element-3 {
+            bottom: 20%;
+            left: 18%;
+            animation-delay: 4s;
+        }
+
+        /* ==================== SOBRE PREMIUM ==================== */
+        .about {
+            padding: 160px 0;
+            background: var(--white);
+            position: relative;
+        }
+
+        .about::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 120px;
+            background: linear-gradient(to bottom, var(--neutral-100), transparent);
+        }
+
+        .about-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 100px;
+            align-items: center;
+            position: relative;
+            z-index: 2;
+        }
+
+        .about-content {
+            animation: slideInLeft 0.8s ease-out;
+        }
+
+        .about-content h2 {
+            margin-bottom: 32px;
+            color: var(--neutral-900);
+        }
+
+        .about-features {
+            list-style: none;
+            margin-top: 48px;
+        }
+
+        .about-features li {
+            margin-bottom: 24px;
+            display: flex;
+            align-items: flex-start;
+            gap: 16px;
+            color: var(--neutral-700);
+            font-size: 1.125rem;
+        }
+
+        .about-features i {
+            color: var(--accent-600);
+            font-size: 1.5rem;
+            margin-top: 2px;
+            flex-shrink: 0;
+        }
+
+        .about-image {
+            position: relative;
+            border-radius: var(--radius-xl);
+            overflow: hidden;
+            box-shadow: var(--shadow-xl);
+            animation: slideInRight 0.8s ease-out;
+        }
+
+        .about-image::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--gradient-glass);
+            z-index: 1;
+        }
+
+        .image-placeholder {
+            width: 100%;
+            height: 500px;
+            background: var(--gradient-primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .image-placeholder i {
+            font-size: 6rem;
+            color: rgba(255, 255, 255, 0.9);
+            z-index: 2;
+            animation: pulse 3s infinite;
+        }
+
+        /* ==================== SERVIÇOS PREMIUM ==================== */
+        .services {
+            padding: 160px 0;
+            background: var(--neutral-100);
+            position: relative;
+        }
+
+        .services::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 10% 20%, var(--primary-100) 0%, transparent 40%),
+                radial-gradient(circle at 90% 80%, var(--accent-300) 0%, transparent 40%);
+            opacity: 0.3;
+        }
+
+        .section-header {
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto 100px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .section-header h2 {
+            margin-bottom: 24px;
+            color: var(--neutral-900);
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 48px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .service-card {
+            background: var(--white);
+            border-radius: var(--radius-xl);
+            padding: 64px 40px;
+            text-align: center;
+            box-shadow: var(--shadow-lg);
+            transition: var(--transition);
+            border: 1px solid var(--neutral-200);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .service-card:hover {
+            transform: translateY(-16px);
+            box-shadow: var(--shadow-xl);
+            border-color: var(--primary-300);
+        }
+
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 6px;
+            background: var(--gradient-accent);
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.6s ease;
+        }
+
+        .service-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .service-icon {
+            width: 100px;
+            height: 100px;
+            background: var(--gradient-primary);
+            border-radius: var(--radius-full);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 40px;
+            font-size: 2.5rem;
+            color: var(--white);
+            transition: var(--transition);
+            box-shadow: var(--shadow-md);
+        }
+
+        .service-card:hover .service-icon {
+            transform: scale(1.1) rotate(15deg);
+            background: var(--gradient-accent);
+        }
+
+        .service-card h3 {
+            font-size: 1.75rem;
+            margin-bottom: 20px;
+            color: var(--neutral-900);
+        }
+
+        .service-card p {
+            color: var(--neutral-600);
+            font-size: 1.125rem;
+            line-height: 1.7;
+        }
+
+        /* ==================== DIFERENCIAIS PREMIUM ==================== */
+        .differentiators {
+            padding: 160px 0;
+            background: var(--white);
+            position: relative;
+        }
+
+        .differentiators::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 120px;
+            background: linear-gradient(to bottom, var(--white), transparent);
+        }
+
+        .differentiators-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+            gap: 48px;
+        }
+
+        .differentiator-card {
+            background: var(--white);
+            border-radius: var(--radius-xl);
+            padding: 64px 40px;
+            text-align: center;
+            box-shadow: var(--shadow-lg);
+            transition: var(--transition);
+            border: 1px solid var(--neutral-200);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .differentiator-card:hover {
+            transform: translateY(-12px);
+            box-shadow: var(--shadow-xl);
+            border-color: var(--accent-400);
+        }
+
+        .differentiator-icon {
+            font-size: 3.5rem;
+            color: var(--primary-600);
+            margin-bottom: 32px;
+            height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+        }
+
+        .differentiator-card:hover .differentiator-icon {
+            transform: scale(1.1);
+            color: var(--accent-600);
+        }
+
+        .differentiator-card h3 {
+            font-size: 1.75rem;
+            margin-bottom: 20px;
+            color: var(--neutral-900);
+        }
+
+        .differentiator-card p {
+            color: var(--neutral-600);
+            font-size: 1.125rem;
+            line-height: 1.7;
+        }
+
+        /* ==================== CONTATO PREMIUM ==================== */
+        .contact {
+            padding: 160px 0;
+            background: var(--gradient-primary);
+            color: var(--white);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .contact::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 20% 80%, rgba(255, 179, 71, 0.2) 0%, transparent 50%),
+                url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" preserveAspectRatio="none" opacity="0.05"><polygon points="0,100 100,0 100,100" fill="white"/></svg>');
+            animation: gradientShift 20s ease infinite reverse;
+        }
+
+        .contact .section-header {
+            color: var(--white);
+        }
+
+        .contact .lead {
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        .contact-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 100px;
+            align-items: start;
+            position: relative;
+            z-index: 2;
+        }
+
+        .contact-info {
+            animation: slideInLeft 0.8s ease-out;
+        }
+
+        .contact-info h3 {
+            color: var(--white);
+            margin-bottom: 32px;
+            font-size: 2rem;
+        }
+
+        .contact-info p {
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 1.25rem;
+            line-height: 1.7;
+        }
+
+        .contact-details {
+            margin-top: 48px;
+        }
+
+        .contact-detail {
+            display: flex;
+            align-items: flex-start;
+            gap: 24px;
+            margin-bottom: 32px;
+            padding: 24px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: var(--radius-lg);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: var(--transition);
+        }
+
+        .contact-detail:hover {
+            background: rgba(255, 255, 255, 0.15);
+            transform: translateX(10px);
+        }
+
+        .contact-detail i {
+            color: var(--accent-500);
+            font-size: 1.75rem;
+            margin-top: 4px;
+            flex-shrink: 0;
+        }
+
+        .contact-detail h4 {
+            color: var(--white);
+            margin-bottom: 8px;
+            font-size: 1.25rem;
+        }
+
+        .contact-detail p {
+            margin: 0;
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 1.125rem;
+        }
+
+        .contact-form {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(20px);
+            border-radius: var(--radius-xl);
+            padding: 64px 48px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            animation: slideInRight 0.8s ease-out;
+        }
+
+        .contact-form h3 {
+            color: var(--white);
+            margin-bottom: 24px;
+            font-size: 2rem;
+        }
+
+        .contact-form p {
+            color: rgba(255, 255, 255, 0.8);
+            margin-bottom: 40px;
+        }
+
+        .form-group {
+            margin-bottom: 32px;
+            position: relative;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 12px;
+            color: var(--white);
+            font-weight: 500;
+            font-size: 1.125rem;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 20px 24px;
+            border-radius: var(--radius-md);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            background: rgba(255, 255, 255, 0.1);
+            color: var(--white);
+            font-family: 'Inter', sans-serif;
+            font-size: 1.125rem;
+            transition: var(--transition);
+            -webkit-appearance: none;
+            -moz-appearance: none;
+            appearance: none;
+        }
+
+        /* CORREÇÃO ESPECÍFICA PARA O SELECT */
+        .form-control option {
+            background-color: var(--primary-800);
+            color: var(--white);
+            padding: 12px;
+        }
+
+        /* Estilização customizada do dropdown do select */
+        .form-control:focus option:checked {
+            background-color: var(--accent-500);
+            color: var(--primary-900);
+        }
+
+        /* Adiciona uma seta customizada ao select */
+        .form-control-select-wrapper {
+            position: relative;
+        }
+
+        .form-control-select-wrapper::after {
+            content: '▼';
+            position: absolute;
+            top: 50%;
+            right: 20px;
+            transform: translateY(-50%);
+            color: var(--accent-500);
+            pointer-events: none;
+            font-size: 0.875rem;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--accent-500);
+            box-shadow: 0 0 0 4px rgba(255, 179, 71, 0.2);
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        .form-control::placeholder {
+            color: rgba(255, 255, 255, 0.5);
+        }
+
+        /* Garante que o select tenha a mesma aparência em todos os navegadores */
+        select.form-control {
+            padding-right: 48px; /* Espaço para a seta */
+            cursor: pointer;
+        }
+
+        /* Estilo para quando o dropdown estiver aberto */
+        select.form-control:focus {
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        /* ==================== FOOTER PREMIUM ==================== */
+        footer {
+            background: var(--neutral-900);
+            color: var(--neutral-300);
+            padding: 100px 0 48px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        footer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 20% 30%, var(--primary-800) 0%, transparent 50%),
+                radial-gradient(circle at 80% 70%, var(--neutral-800) 0%, transparent 50%);
+            opacity: 0.1;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 80px;
+            margin-bottom: 80px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .footer-logo {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 32px;
+        }
+
+        .footer-logo-icon {
+            width: 56px;
+            height: 56px;
+            background: var(--gradient-primary);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-size: 1.5rem;
+        }
+
+        .footer-logo-text {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.875rem;
+            font-weight: 700;
+            color: var(--white);
+        }
+
+        .footer-about p {
+            color: var(--neutral-400);
+            font-size: 1.125rem;
+            line-height: 1.7;
+            margin-bottom: 32px;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 20px;
+        }
+
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 56px;
+            height: 56px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: var(--radius-full);
+            color: var(--white);
+            font-size: 1.25rem;
+            transition: var(--transition);
+            text-decoration: none;
+        }
+
+        .social-links a:hover {
+            background: var(--primary-500);
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .footer-links h3,
+        .footer-contact h3 {
+            color: var(--white);
+            margin-bottom: 32px;
+            font-size: 1.5rem;
+            position: relative;
+            padding-bottom: 16px;
+        }
+
+        .footer-links h3::after,
+        .footer-contact h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 48px;
+            height: 3px;
+            background: var(--accent-500);
+            border-radius: var(--radius-full);
+        }
+
+        .footer-links ul {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 20px;
+        }
+
+        .footer-links a {
+            color: var(--neutral-400);
+            text-decoration: none;
+            font-size: 1.125rem;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .footer-links a:hover {
+            color: var(--accent-400);
+            padding-left: 8px;
+        }
+
+        .footer-links a i {
+            font-size: 0.875rem;
+            opacity: 0.6;
+        }
+
+        .footer-contact p {
+            color: var(--neutral-400);
+            margin-bottom: 24px;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            font-size: 1.125rem;
+        }
+
+        .footer-contact i {
+            color: var(--accent-400);
+            width: 24px;
+            font-size: 1.25rem;
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 48px;
+            border-top: 1px solid var(--neutral-800);
+            color: var(--neutral-500);
+            font-size: 1rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* ==================== RESPONSIVIDADE PREMIUM ==================== */
+        @media (max-width: 1200px) {
+            .container {
+                padding: 0 32px;
+            }
+            
+            .hero h1 {
+                font-size: 3.5rem;
+            }
+            
+            .about-container,
+            .contact-container {
+                gap: 60px;
+            }
+        }
+
+        @media (max-width: 992px) {
+            h1 {
+                font-size: 3rem;
+            }
+            
+            h2 {
+                font-size: 2.5rem;
+            }
+            
+            .nav-links {
+                display: none;
+            }
+            
+            .mobile-menu-btn {
+                display: flex;
+            }
+            
+            .hero {
+                padding: 180px 0 120px;
+            }
+            
+            .hero h1 {
+                font-size: 3rem;
+            }
+            
+            .hero-subtitle {
+                font-size: 1.25rem;
+            }
+            
+            .hero-cta {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .btn {
+                width: 100%;
+                max-width: 320px;
+                justify-content: center;
+            }
+            
+            .about-container,
+            .contact-container {
+                grid-template-columns: 1fr;
+                gap: 60px;
+            }
+            
+            .services-grid,
+            .differentiators-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .about-content,
+            .contact-info,
+            .contact-form {
+                animation: slideUp 0.8s ease-out;
+            }
+            
+            .about-image,
+            .image-placeholder {
+                height: 400px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 0 24px;
+            }
+            
+            h1 {
+                font-size: 2.5rem;
+            }
+            
+            h2 {
+                font-size: 2rem;
+            }
+            
+            .hero {
+                padding: 160px 0 80px;
+            }
+            
+            .hero-badge {
+                padding: 14px 28px;
+                font-size: 1rem;
+            }
+            
+            .services-grid,
+            .differentiators-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .service-card,
+            .differentiator-card {
+                padding: 48px 32px;
+            }
+            
+            .contact-form {
+                padding: 48px 32px;
+            }
+            
+            .footer-content {
+                grid-template-columns: 1fr;
+                gap: 60px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 0 20px;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+            
+            h2 {
+                font-size: 1.75rem;
+            }
+            
+            .hero {
+                padding: 140px 0 60px;
+                margin-top: 76px;
+            }
+            
+            .hero h1 {
+                font-size: 2.25rem;
+            }
+            
+            .hero-subtitle {
+                font-size: 1.125rem;
+            }
+            
+            .floating-elements {
+                display: none;
+            }
+            
+            .service-card,
+            .differentiator-card {
+                padding: 40px 24px;
+            }
+            
+            .contact-detail {
+                padding: 20px;
+            }
+            
+            .btn {
+                padding: 18px 32px;
+                font-size: 1rem;
+            }
+        }
+
+        /* ==================== ESTILOS ESPECÍFICOS PARA O SELECT ==================== */
+        /* Para garantir que as opções sejam visíveis em todos os navegadores */
+        select option {
+            background-color: var(--primary-800) !important;
+            color: var(--white) !important;
+            padding: 12px 16px !important;
+        }
+
+        /* Para quando uma opção está selecionada */
+        select option:checked {
+            background-color: var(--accent-500) !important;
+            color: var(--primary-900) !important;
+            font-weight: 600;
+        }
+
+        /* Para quando o mouse passa sobre uma opção */
+        select option:hover {
+            background-color: var(--primary-600) !important;
+            color: var(--white) !important;
+        }
+
+        /* Para garantir que o select funcione bem em mobile */
+        @media (max-width: 768px) {
+            select {
+                font-size: 16px !important; /* Previne zoom automático no iOS */
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <a href="#" class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-eye"></i>
+                </div>
+                <div class="logo-text">
+                    <div class="logo-main">Techeyes Lab</div>
+                    <div class="logo-sub">Laboratório Óptico</div>
+                </div>
+            </a>
+            
+            <nav>
+                <div class="nav-links">
+                    <a href="#sobre">Sobre</a>
+                    <a href="#servicos">Serviços</a>
+                    <a href="#diferenciais">Diferenciais</a>
+                    <a href="#contato">Contato</a>
+                </div>
+                <button class="mobile-menu-btn" id="mobileMenuBtn">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="floating-elements element-1">
+            <i class="fas fa-microscope"></i>
+        </div>
+        <div class="floating-elements element-2">
+            <i class="fas fa-glasses"></i>
+        </div>
+        <div class="floating-elements element-3">
+            <i class="fas fa-cogs"></i>
+        </div>
+        
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-badge">
+                    <i class="fas fa-gem"></i> Tecnologia & Precisão
+                </div>
+                <h1>Onde a visão encontra a <span class="text-gradient">excelência tecnológica</span></h1>
+                <p class="hero-subtitle">Laboratório óptico especializado em serviços de alta precisão para óticas. Produção local, equipe técnica especializada e compromisso com a qualidade.</p>
+                <div class="hero-cta">
+                    <a href="#contato" class="btn btn-primary">
+                        <i class="fas fa-file-invoice"></i> Solicitar Orçamento
+                    </a>
+                    <a href="https://wa.me/5585996452761" target="_blank" class="btn btn-whatsapp">
+                        <i class="fab fa-whatsapp"></i> Falar no WhatsApp
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sobre -->
+    <section class="about" id="sobre">
+        <div class="container">
+            <div class="about-container">
+                <div class="about-content">
+                    <h2>Sobre a Techeyes Lab</h2>
+                    <p class="lead">Somos um laboratório óptico localizado em Fortaleza, especializado em serviços técnicos de alta qualidade para óticas de todo o Ceará.</p>
+                    <p>Com produção local e equipe técnica especializada, oferecemos soluções precisas e confiáveis para atender às necessidades específicas de cada cliente. Nossa missão é proporcionar a melhor experiência em serviços ópticos, combinando tecnologia avançada com conhecimento técnico especializado.</p>
+                    <ul class="about-features">
+                        <li><i class="fas fa-check-circle"></i> Equipe técnica especializada e constantemente treinada</li>
+                        <li><i class="fas fa-check-circle"></i> Produção local com rigoroso controle de qualidade</li>
+                        <li><i class="fas fa-check-circle"></i> Tecnologia de ponta para resultados precisos e consistentes</li>
+                        <li><i class="fas fa-check-circle"></i> Atendimento personalizado e suporte técnico dedicado</li>
+                    </ul>
+                </div>
+                <div class="about-image">
+                    <div class="image-placeholder">
+                        <i class="fas fa-microscope"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Serviços -->
+    <section class="services" id="servicos">
+        <div class="container">
+            <div class="section-header">
+                <h2>Serviços Especializados</h2>
+                <p class="lead">Serviços técnicos de precisão para atender às necessidades da sua ótica com excelência</p>
+            </div>
+            
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-gem"></i>
+                    </div>
+                    <h3>Surfaçagem de Lentes</h3>
+                    <p>Processamento técnico de lentes com precisão milimétrica, garantindo qualidade óptica superior e acabamento perfeito para cada receita.</p>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-glasses"></i>
+                    </div>
+                    <h3>Montagem de Óculos</h3>
+                    <p>Montagem profissional de armações com alinhamento perfeito, ajuste técnico especializado e acabamento impecável.</p>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-palette"></i>
+                    </div>
+                    <h3>Coloração de Lentes</h3>
+                    <p>Aplicação de coloração personalizada em lentes, com controle preciso de tonalidade, uniformidade e durabilidade.</p>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-sun"></i>
+                    </div>
+                    <h3>Antirreflexo e Tratamentos</h3>
+                    <p>Aplicação de camadas antirreflexo e tratamentos especiais para maior conforto visual, durabilidade e proteção.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Diferenciais -->
+    <section class="differentiators" id="diferenciais">
+        <div class="container">
+            <div class="section-header">
+                <h2>Nosso Compromisso com a Qualidade</h2>
+                <p class="lead">O que nos diferencia como laboratório óptico de confiança e referência no mercado</p>
+            </div>
+            
+            <div class="differentiators-grid">
+                <div class="differentiator-card">
+                    <div class="differentiator-icon">
+                        <i class="fas fa-cogs"></i>
+                    </div>
+                    <h3>Tecnologia Aplicada</h3>
+                    <p>Utilizamos equipamentos modernos e técnicas atualizadas para garantir resultados precisos, consistentes e de alta qualidade.</p>
+                </div>
+                
+                <div class="differentiator-card">
+                    <div class="differentiator-icon">
+                        <i class="fas fa-ruler-combined"></i>
+                    </div>
+                    <h3>Controle de Qualidade Rigoroso</h3>
+                    <p>Processo de verificação em todas as etapas de produção, assegurando a excelência e precisão em cada serviço realizado.</p>
+                </div>
+                
+                <div class="differentiator-card">
+                    <div class="differentiator-icon">
+                        <i class="fas fa-user-tie"></i>
+                    </div>
+                    <h3>Atendimento Técnico Especializado</h3>
+                    <p>Equipe qualificada oferece suporte técnico personalizado, orientações específicas e soluções para sua ótica.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contato -->
+    <section class="contact" id="contato">
+        <div class="container">
+            <div class="section-header">
+                <h2>Entre em Contato</h2>
+                <p class="lead">Solicite um orçamento ou tire suas dúvidas com nossa equipe técnica especializada</p>
+            </div>
+            
+            <div class="contact-container">
+                <div class="contact-info">
+                    <h3>Fale Conosco</h3>
+                    <p>Estamos prontos para atender sua ótica com soluções técnicas de qualidade e um atendimento personalizado que faz a diferença.</p>
+                    
+                    <div class="contact-details">
+                        <div class="contact-detail">
+                            <i class="fab fa-whatsapp"></i>
+                            <div>
+                                <h4>WhatsApp</h4>
+                                <p>(85) 99645-2761</p>
+                            </div>
+                        </div>
+                        
+                        <div class="contact-detail">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <div>
+                                <h4>Endereço</h4>
+                                <p>Rua Perboyre e Silva, 111 - Centro<br>7º andar, sala 714 - Fortaleza/CE</p>
+                            </div>
+                        </div>
+                        
+                        <div class="contact-detail">
+                            <i class="fas fa-clock"></i>
+                            <div>
+                                <h4>Horário de Atendimento</h4>
+                                <p>Segunda a Sexta: 8h às 18h<br>Sábado: 8h às 12h</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="contact-form">
+                    <h3>Solicitar Orçamento</h3>
+                    <p>Preencha o formulário e nossa equipe entrará em contato em até 2 horas úteis.</p>
+                    <form id="orcamentoForm">
+                        <div class="form-group">
+                            <label for="nome">Nome completo</label>
+                            <input type="text" id="nome" class="form-control" placeholder="Seu nome" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="telefone">Telefone/WhatsApp</label>
+                            <input type="tel" id="telefone" class="form-control" placeholder="(85) 99999-9999" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="email">E-mail</label>
+                            <input type="email" id="email" class="form-control" placeholder="seu@email.com" required>
+                        </div>
+                        
+                        <div class="form-group form-control-select-wrapper">
+                            <label for="servico">Serviço de interesse</label>
+                            <select id="servico" class="form-control" required>
+                                <option value="" disabled selected>Selecione um serviço</option>
+                                <option value="surfacagem">Surfaçagem de lentes</option>
+                                <option value="montagem">Montagem de óculos</option>
+                                <option value="coloracao">Coloração de lentes</option>
+                                <option value="antirreflexo">Antirreflexo e tratamentos</option>
+                                <option value="outro">Outro serviço</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="mensagem">Mensagem</label>
+                            <textarea id="mensagem" class="form-control" rows="4" placeholder="Detalhes sobre sua solicitação..."></textarea>
+                        </div>
+                        
+                        <button type="submit" class="btn btn-primary" style="width: 100%;">
+                            <i class="fas fa-paper-plane"></i> Enviar Solicitação
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-about">
+                    <div class="footer-logo">
+                        <div class="footer-logo-icon">
+                            <i class="fas fa-eye"></i>
+                        </div>
+                        <div class="footer-logo-text">Techeyes Lab</div>
+                    </div>
+                    <p>Laboratório óptico especializado em serviços técnicos de precisão para óticas. Combinamos tecnologia avançada, conhecimento especializado e compromisso com a qualidade.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                        <a href="#"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-links">
+                    <h3>Serviços</h3>
+                    <ul>
+                        <li><a href="#servicos"><i class="fas fa-chevron-right"></i> Surfaçagem de lentes</a></li>
+                        <li><a href="#servicos"><i class="fas fa-chevron-right"></i> Montagem de óculos</a></li>
+                        <li><a href="#servicos"><i class="fas fa-chevron-right"></i> Coloração de lentes</a></li>
+                        <li><a href="#servicos"><i class="fas fa-chevron-right"></i> Antirreflexo e tratamentos</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-contact">
+                    <h3>Contato</h3>
+                    <p><i class="fas fa-map-marker-alt"></i> Rua Perboyre e Silva, 111 - Centro, Fortaleza - CE</p>
+                    <p><i class="fas fa-phone"></i> (85) 99645-2761</p>
+                    <p><i class="fas fa-envelope"></i> contato@techeyeslab.com.br</p>
+                    <p><i class="fas fa-clock"></i> Seg-Sex: 8h às 18h | Sáb: 8h às 12h</p>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                &copy; 2024 Techeyes Lab - Laboratório Óptico. Todos os direitos reservados.
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const navLinks = document.querySelector('.nav-links');
+        
+        mobileMenuBtn.addEventListener('click', function() {
+            navLinks.style.display = navLinks.style.display === 'flex' ? 'none' : 'flex';
+            if (navLinks.style.display === 'flex') {
+                navLinks.style.flexDirection = 'column';
+                navLinks.style.position = 'fixed';
+                navLinks.style.top = '100px';
+                navLinks.style.right = '0';
+                navLinks.style.width = '300px';
+                navLinks.style.backgroundColor = 'var(--white)';
+                navLinks.style.padding = '40px';
+                navLinks.style.boxShadow = 'var(--shadow-xl)';
+                navLinks.style.zIndex = '999';
+                navLinks.style.gap = '30px';
+                navLinks.style.borderRadius = '0 0 0 20px';
+            }
+        });
+        
+        // Smooth Scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                if (this.getAttribute('href') === '#') return;
+                
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                const targetElement = document.querySelector(targetId);
+                
+                if (targetElement) {
+                    const headerHeight = document.querySelector('header').offsetHeight;
+                    const targetPosition = targetElement.getBoundingClientRect().top + window.pageYOffset - headerHeight;
+                    
+                    window.scrollTo({
+                        top: targetPosition,
+                        behavior: 'smooth'
+                    });
+                    
+                    // Close mobile menu if open
+                    if (window.innerWidth <= 992 && navLinks.style.display === 'flex') {
+                        navLinks.style.display = 'none';
+                    }
+                }
+            });
+        });
+        
+        // Form Submission
+        document.getElementById('orcamentoForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Get form data
+            const nome = document.getElementById('nome').value;
+            const telefone = document.getElementById('telefone').value;
+            const email = document.getElementById('email').value;
+            const servico = document.getElementById('servico').value;
+            const mensagem = document.getElementById('mensagem').value;
+            
+            // Validate form
+            if (!nome || !telefone || !email || !servico) {
+                alert('Por favor, preencha todos os campos obrigatórios.');
+                return;
+            }
+            
+            // Create WhatsApp message
+            const servicoText = {
+                'surfacagem': 'Surfaçagem de lentes',
+                'montagem': 'Montagem de óculos',
+                'coloracao': 'Coloração de lentes',
+                'antirreflexo': 'Antirreflexo e tratamentos',
+                'outro': 'Outro serviço'
+            }[servico] || servico;
+            
+            const whatsappMessage = `*NOVA SOLICITAÇÃO DE ORÇAMENTO*\n\n` +
+                                   `*Nome:* ${nome}\n` +
+                                   `*Serviço:* ${servicoText}\n` +
+                                   `*Telefone:* ${telefone}\n` +
+                                   `*E-mail:* ${email}\n\n` +
+                                   `*Mensagem:* ${mensagem || 'Sem detalhes adicionais'}\n\n` +
+                                   `_Solicitação enviada via site Techeyes Lab_`;
+            
+            // Encode message for URL
+            const encodedMessage = encodeURIComponent(whatsappMessage);
+            const whatsappUrl = `https://wa.me/5585996452761?text=${encodedMessage}`;
+            
+            // Open WhatsApp
+            window.open(whatsappUrl, '_blank');
+            
+            // Reset form
+            this.reset();
+            
+            // Show success message
+            const successMsg = document.createElement('div');
+            successMsg.innerHTML = `
+                <div style="position: fixed; top: 20px; right: 20px; background: var(--primary-500); color: white; padding: 20px; border-radius: 12px; box-shadow: var(--shadow-lg); z-index: 9999; animation: slideInRight 0.3s ease-out;">
+                    <i class="fas fa-check-circle" style="margin-right: 10px;"></i>
+                    Solicitação enviada com sucesso!
+                </div>
+            `;
+            document.body.appendChild(successMsg);
+            
+            setTimeout(() => {
+                successMsg.remove();
+            }, 3000);
+        });
+        
+        // Animate elements on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        };
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+        
+        // Observe elements for animation
+        document.querySelectorAll('.service-card, .differentiator-card, .contact-detail').forEach(card => {
+            card.style.opacity = '0';
+            card.style.transform = 'translateY(40px)';
+            card.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            observer.observe(card);
+        });
+        
+        // Header scroll effect
+        let lastScroll = 0;
+        const header = document.querySelector('header');
+        
+        window.addEventListener('scroll', () => {
+            const currentScroll = window.pageYOffset;
+            
+            if (currentScroll <= 0) {
+                header.style.boxShadow = 'var(--shadow-sm)';
+                header.style.backdropFilter = 'blur(20px)';
+            } else if (currentScroll > lastScroll) {
+                header.style.transform = 'translateY(-100%)';
+            } else {
+                header.style.transform = 'translateY(0)';
+                header.style.boxShadow = 'var(--shadow-md)';
+                header.style.backdropFilter = 'blur(30px)';
+            }
+            
+            lastScroll = currentScroll;
+        });
+        
+        // Floating elements animation enhancement
+        const floatingElements = document.querySelectorAll('.floating-elements');
+        floatingElements.forEach(el => {
+            el.style.animation = `float 8s infinite ease-in-out ${el === floatingElements[0] ? '0s' : el === floatingElements[1] ? '2s' : '4s'}`;
+        });
+        
+        // Add hover effect to service icons
+        document.querySelectorAll('.service-icon').forEach(icon => {
+            icon.addEventListener('mouseenter', function() {
+                this.style.transform = 'scale(1.15) rotate(10deg)';
+            });
+            
+            icon.addEventListener('mouseleave', function() {
+                this.style.transform = 'scale(1) rotate(0deg)';
+            });
+        });
+
+        // Melhorar a experiência do select
+        const servicoSelect = document.getElementById('servico');
+        
+        servicoSelect.addEventListener('focus', function() {
+            this.style.backgroundColor = 'rgba(255, 255, 255, 0.2)';
+        });
+        
+        servicoSelect.addEventListener('blur', function() {
+            this.style.backgroundColor = 'rgba(255, 255, 255, 0.1)';
+        });
+        
+        servicoSelect.addEventListener('change', function() {
+            if (this.value) {
+                this.style.color = 'var(--white)';
+            }
+        });
+    </script>
+</body>
+</html>
